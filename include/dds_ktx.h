@@ -149,6 +149,10 @@ typedef enum ddsktx_format
     DDSKTX_FORMAT_RG11B10F,
     DDSKTX_FORMAT_RG8,
     DDSKTX_FORMAT_RG8S,
+    //
+    DDSKTX_FORMAT_RGB9E5,
+    DDSKTX_FORMAT_RGB32F,
+    DDSKTX_FORMAT_RGBA32F,
     _DDSKTX_FORMAT_COUNT
 } ddsktx_format;
 
@@ -263,6 +267,7 @@ DDSKTX_API bool        ddsktx_format_compressed(ddsktx_format format);
 
 #define DDSKTX__DDS_FORMAT_R32G32B32A32_FLOAT  2
 #define DDSKTX__DDS_FORMAT_R32G32B32A32_UINT   3
+#define DDSKTX__DDS_FORMAT_R32G32B32_FLOAT     6
 #define DDSKTX__DDS_FORMAT_R16G16B16A16_FLOAT  10
 #define DDSKTX__DDS_FORMAT_R16G16B16A16_UNORM  11
 #define DDSKTX__DDS_FORMAT_R16G16B16A16_UINT   12
@@ -281,6 +286,7 @@ DDSKTX_API bool        ddsktx_format_compressed(ddsktx_format format);
 #define DDSKTX__DDS_FORMAT_R16_UNORM           56
 #define DDSKTX__DDS_FORMAT_R8_UNORM            61
 #define DDSKTX__DDS_FORMAT_R1_UNORM            66
+#define DDSKTX__DDS_FORMAT_R9G9B9E5_SHAREDEXP  67
 #define DDSKTX__DDS_FORMAT_BC1_UNORM           71
 #define DDSKTX__DDS_FORMAT_BC1_UNORM_SRGB      72
 #define DDSKTX__DDS_FORMAT_BC2_UNORM           74
@@ -542,6 +548,10 @@ static const ddsktx__dds_translate_fourcc_format k__translate_dxgi[] = {
     { DDSKTX__DDS_FORMAT_R16G16B16A16_FLOAT,  DDSKTX_FORMAT_RGBA16F,    false },
     { DDSKTX__DDS_FORMAT_R10G10B10A2_UNORM,   DDSKTX_FORMAT_RGB10A2,    false },
     { DDSKTX__DDS_FORMAT_R11G11B10_FLOAT,     DDSKTX_FORMAT_RG11B10F,   false },
+    //
+    { DDSKTX__DDS_FORMAT_R9G9B9E5_SHAREDEXP,    DDSKTX_FORMAT_RGB9E5,   false },
+    { DDSKTX__DDS_FORMAT_R32G32B32_FLOAT,       DDSKTX_FORMAT_RGB32F,   false },
+    { DDSKTX__DDS_FORMAT_R32G32B32A32_FLOAT,    DDSKTX_FORMAT_RGBA32F,  false },
 };
 
 static const ddsktx__dds_translate_pixel_format k__translate_dds_pixel[] = {
@@ -628,7 +638,11 @@ static const ddsktx__block_info k__block_info[] =
     {  32, 1, 1,  4, 1, 1,  0, 0, 10, 10, 10,  2, (uint8_t)(DDSKTX__ENCODE_UNORM) }, // RGB10A2
     {  32, 1, 1,  4, 1, 1,  0, 0, 11, 11, 10,  0, (uint8_t)(DDSKTX__ENCODE_UNORM) }, // RG11B10F
     {  16, 1, 1,  2, 1, 1,  0, 0,  8,  8,  0,  0, (uint8_t)(DDSKTX__ENCODE_UNORM) }, // RG8
-    {  16, 1, 1,  2, 1, 1,  0, 0,  8,  8,  0,  0, (uint8_t)(DDSKTX__ENCODE_SNORM) }  // RG8S
+    {  16, 1, 1,  2, 1, 1,  0, 0,  8,  8,  0,  0, (uint8_t)(DDSKTX__ENCODE_SNORM) },  // RG8S
+    ///
+    {  32, 1, 1,  4, 1, 1,  0, 0,  9,  9,  9,  5, (uint8_t)(DDSKTX__ENCODE_FLOAT) }, // RGB9E5
+    {  96, 1, 1,  12,1, 1,  0, 0, 32, 32, 32,  0, (uint8_t)(DDSKTX__ENCODE_FLOAT) }, // RGB32F
+    { 128, 1, 1,  16,1, 1,  0, 0, 32, 32, 32, 32, (uint8_t)(DDSKTX__ENCODE_FLOAT) } // RGBA32F
 };
 
 // KTX: https://www.khronos.org/opengles/sdk/tools/KTX/file_format_spec/
@@ -890,7 +904,11 @@ static const ddsktx__format_info k__formats_info[] = {
     {"RGB10A2", true},
     {"RG11B10F", false},
     {"RG8", false},
-    {"RG8S", false}
+    {"RG8S", false},
+    //
+    {"RGB9E5", false},
+    {"RGB32F", false},
+    {"RGBA32F", true}
 };
 
 
